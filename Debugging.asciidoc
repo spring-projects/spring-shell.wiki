@@ -12,3 +12,12 @@ java -agentlib:jdwp=transport=dt_socket,server=y,suspend=y,address=127.0.0.1:800
 ----
 
 And then connect your IDE to it as an external debug target.
+
+Your IDE compiler may not use flag to preserve method argument names which then breaks commands where option is resolved an actual argument name. With vscode you may need to i.e. set `java.settings.url` to custom _prefs_ file having something like:
+
+[source]
+----
+org.eclipse.jdt.core.compiler.codegen.methodParameters=generate
+----
+
+Ref https://github.com/redhat-developer/vscode-java/issues/2304
