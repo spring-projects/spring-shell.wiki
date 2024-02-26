@@ -6,6 +6,7 @@ For both `3.1.x` and `main`:
 * It's automated but stops for manual verification before promoting from staging to release and before pushing to central
 * You can manually verify central landing area https://s01.oss.sonatype.org/content/repositories/releases/org/springframework/shell/
 * Pump version by running Next Dev Version workflow
+* Run `Deploy Docs` workflow against `docs-build` branch without `refname` option
 * Create new GH Milestone
 * Publish GH Release
 * Change versions in spring.io
