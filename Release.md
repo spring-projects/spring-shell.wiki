@@ -1,4 +1,4 @@
-For both `2.1.x` and `main`:
+For both `3.1.x` and `main`:
 
 * Check that GH milestone for release don't have open issues
 * Check if automation issues for GH Release is done
