@@ -4,7 +4,7 @@ https://github.com/spring-projects/spring-shell/wiki[**Home**]
 
 ## Release Notes
 
-link:v3.3[**Spring-Shell-3.3-Release-Notes**]
+link:Spring-Shell-3.3-Release-Notes[**v3.3**]
 
 ## Help
 
