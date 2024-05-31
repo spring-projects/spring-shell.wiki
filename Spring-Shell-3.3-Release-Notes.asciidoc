@@ -1,0 +1,16 @@
+== Upgrading From Spring Shell 3.2
+
+=== Shell Runners
+
+Versions up to `3.2.x` had all runners enabled by default, starting from 3.3.x only `NonInteractiveShellRunner` is enabled by default.
+
+For example enabling interactive and script runners use properties:
+[source, yaml]
+----
+spring:
+  shell:
+    interactive:
+      enabled: true
+    script:
+      enabled: true
+----
