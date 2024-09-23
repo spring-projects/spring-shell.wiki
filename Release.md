@@ -1,4 +1,4 @@
-For both `3.1.x` and `main`:
+For both maintenance branches and `main` which might be on milestones:
 
 * Check that GH milestone for release don't have open issues
 * Check if automation issues for GH Release is done
@@ -11,3 +11,4 @@ For both `3.1.x` and `main`:
 * Publish GH Release
 * Change versions in spring.io
 * Blog
+* Possibly update https://github.com/spring-io/start.spring.io
