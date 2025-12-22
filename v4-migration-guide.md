@@ -197,7 +197,7 @@ public class SpringShellApplication {
 }
 ```
 
-If you want to use the JLine-based shell, you need to explicitly define a `JLineShellRunner` bean in your configuration or use the Spring Boot starter that does this for you:
+The `SystemShellRunner` provides basic shell functionalities using the standard Java Console. However, it does not support advanced features such as command history, tab completion, and rich text formatting. If you want to use the JLine-based shell which is more feature-rich, you need to explicitly define a `JLineShellRunner` bean in your configuration or use the Spring Boot starter that does this for you:
 
 ```java
 import org.springframework.boot.SpringApplication;
