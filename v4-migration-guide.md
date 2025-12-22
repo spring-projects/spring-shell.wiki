@@ -167,7 +167,7 @@ In Spring Shell 4, it is not possible to use several `ShellRunner` implementatio
 
 Spring Shell 4 provides 3 implementations of the `ShellRunner` interface out of the box:
 
-- `SystemShellRunner`: A interactive shell implementation based on the standard Java Console (requires no additional dependency).
+- `SystemShellRunner`: A interactive shell implementation based on the standard Java Console (requires no additional dependency). This is a new addition in Spring Shell v4.
 - `JLineShellRunner`: A interactive shell implementation based on JLine (requires `spring-shell-jline` dependency).
 - `NonInteractiveShellRunner`: A non-interactive shell implementation that is designed for scripting and automation scenarios.
 
