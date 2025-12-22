@@ -84,8 +84,8 @@ public class SpringShellApplication {
 	}
 
 	@Command
-	public String hello(@Option(defaultValue = "World") String name) {
-		return "Hello " + name + "!";
+	public void hi() {
+		System.out.println("Hello world!");
 	}
 
 }
@@ -110,10 +110,10 @@ public class SpringShellApplication {
 		runner.run(args);
 	}
 
-    @Command
-    public String hello(@Option(defaultValue = "World") String name) {
-        return "Hello " + name + "!";
-    }
+	@Command
+	public void hi() {
+		System.out.println("Hello world!");
+	}
 
 }
 ```
