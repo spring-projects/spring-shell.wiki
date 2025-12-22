@@ -157,13 +157,13 @@ public Command myCommand() {
 }
 ```
 
-With Spring Shell 4, programmatic command registration is simplified and more consistent with the declarative approach and any bean of type `Command` will be automatically registered as command.
+With Spring Shell 4, programmatic command registration is simplified and more consistent with the declarative approach and any bean of type `Command` will be automatically registered as a command.
 
 Please refer to the [official documentation](https://docs.spring.io/spring-shell/reference/4.0/commands/registration.html#commands-registration-programmatic) for more details and examples.
 
 ## Shell definition
 
-In Spring Shell 4, it is not possible to use several `ShellRunner` implementations in the same application context anymore. This was confusing both in terms of configuration and usage.
+In Spring Shell 4, it is not possible to use several `ShellRunner` implementations in the same application anymore. This was confusing both in terms of configuration and usage. You can obviously still define multiple shell implementations in the same context if you want, however, you will need to choose which one to use at startup time.
 
 Spring Shell 4 provides 3 implementations of the `ShellRunner` interface out of the box:
 
