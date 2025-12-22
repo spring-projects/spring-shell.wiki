@@ -91,7 +91,7 @@ public class SpringShellApplication {
 }
 ```
 
-However, if you are not using Spring Boot, you still need to use `@EnableCommand` to enable command discovery. For example:
+However, if you are **not** using Spring Boot, you still need to use `@EnableCommand` to enable command discovery. For example:
 
 ```java
 import org.springframework.context.ApplicationContext;
@@ -118,7 +118,7 @@ public class SpringShellApplication {
 }
 ```
 
-The main issues related to this change are #1158 and #1206
+The main issues related to this change are https://github.com/spring-projects/spring-shell/issues/1158 and https://github.com/spring-projects/spring-shell/issues/1206.
 
 #### Command Customization
 
