@@ -1,8 +1,8 @@
-‼️ This document is a work in progress and may not cover all breaking changes as Spring Shell v4 is not GA yet.
-
 This guide aims at helping you migrate your Spring Shell applications from v3 to v4. It covers the main breaking changes and deprecations introduced in Spring Shell v4.
 
 ‼️ Please make sure to upgrade your applications to the latest Spring Shell v3.4.x **before** migrating to Spring Shell v4.
+
+If a change is missing, please report it by opening an issue on GitHub.
 
 ## Dependency upgrades
 
