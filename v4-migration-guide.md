@@ -222,4 +222,11 @@ public class SpringShellApplication {
 
 ## API changes
 
-// TBD
+- Deprecated APIs and annotations in v3 (namely legacy annotations `ShellComponent`, `ShellMethod`, etc) were removed
+- All APIs under `org.springframework.shell` in the `spring-shell-core` module were moved under the `org.springframework.shell.core` package of the same module
+- All APIs under `org.springframework.shell.standard` in the `spring-shell-standard` module were moved under the `org.springframework.shell.core` package of the `spring-shell-core` module
+- All APIs under the `org.springframework.shell.table` in the `spring-shell-table` module were moved under the `org.springframework.shell.jline.tui.table` package of the `spring-shell-jline` module
+- Commands that were defined in the `spring-shell-standard-commands` module were moved to the `spring-shell-core` module
+- `EnumValueProvider` was renamed to `EnumCompletionProvider`
+- `FileValueProvider` was renamed to `FileNameCompletionProvider`
+- The following test APIs and annotations were removed: `ShellWriteSequence`, `ShellTypeExcludeFilter`, `SpringShellTestProperties`,  `@AutoConfigureShell`, `@AutoConfigureShellTestClient`
