@@ -232,7 +232,7 @@ In non-interactive mode, the application will execute the command provided as ar
 
 Related to the previous point, commands can no longer be marked as interactive or non-interactive. All commands are now available in both modes and are executed in the mode the shell was started in.
 
-The `InteractionMode` enumeration is not used anymore and therefore have been removed.
+The `InteractionMode` enumeration is not used anymore and therefore has been removed.
 
 ## API changes
 
