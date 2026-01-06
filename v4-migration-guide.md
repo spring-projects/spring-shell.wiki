@@ -143,6 +143,44 @@ public void downloadCommand() {
 
 The same applies to other customizations such as exception mapping to exit codes, command completion, etc.
 
+#### Command completion
+
+In Spring Shell 3, the fact that option completion was separate for each option had (apart from having to define several completer beans for a single command) a big limitation as it was impossible to provide cross-options completion.
+
+In Spring Shell 4, command completion is centralized and customizable at the command-level by providing a custom `CompletionProvider`. Here is an example:
+
+```java
+enum Gender {
+	MALE, FEMALE
+}
+
+@Command(name = "hello", description = "Say hello to a given name", group = "Greetings",
+	help = "A command that greets the user with 'Hello ${name}!'. Usage: hello [-g | --gender]=<gender> [-n | --name]=<name>",
+	completionProvider = "helloCompletionProvider")
+public void sayHello(
+	@Option(shortName = 'n', longName = "name", description = "the name of the person to greet", defaultValue = "World") String name,
+	@Option(shortName = 'g', longName = "gender", description = "the gender of the person to greet") Gender gender) {
+	String prefix = switch (gender) {
+		case MALE -> "Mr. ";
+		case FEMALE -> "Ms. ";
+	};
+	System.out.println("Hello " + prefix + name + "!");
+}
+
+@Bean
+public CompletionProvider helloCompletionProvider() {
+	// if gender is female, suggest "Alice" and "Eve", otherwise suggest "Bob" and "Charlie"
+	return completionContext ->
+	{
+		CommandOption commandOption = completionContext.getCommandOption();
+		// check option name and value and return appropriate proposals
+		return List.of();
+	};
+}
+```
+
+The `@OptionValues` annotation is not used anymore and therefore has been removed.
+
 ## Programmatic command definition and registration
 
 In Spring Shell 4, the APIs for programmatic command definition and registration have been revamped to align with the new declarative command definition approach.
