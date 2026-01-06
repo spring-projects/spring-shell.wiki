@@ -220,6 +220,20 @@ public class SpringShellApplication {
 }
 ```
 
+## Shell interactivity changes
+
+Following the Unix philosophy of doing one thing at a time and dong it well, it does not make sense for a shell application to be interactive and non-interactive at the same time. In Spring Shell 4, you have to choose which mode to be in from the beginning.
+
+By default, Spring Shell 4 applications are interactive. If you want to disable interactivity, you can do so by setting the `spring.shell.interactive.enabled` property to `false`.
+
+In non-interactive mode, the application will execute the command provided as argument and then exit.
+
+## Command interactivity changes
+
+Related to the previous point, commands can no longer be marked as interactive or non-interactive. All commands are now available in both modes and are executed in the mode the shell was started in.
+
+The `InteractionMode` enumeration is not used anymore and therefore have been removed.
+
 ## API changes
 
 - Deprecated APIs and annotations in v3 (namely legacy annotations `ShellComponent`, `ShellMethod`, etc) were removed
