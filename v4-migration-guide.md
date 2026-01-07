@@ -276,6 +276,18 @@ Related to the previous point, commands can no longer be marked as interactive o
 
 The `InteractionMode` enumeration is not used anymore and therefore has been removed.
 
+## Built-in commands changes
+
+### Removal of the stacktrace command
+
+The `stacktrace` command requires global mutable state to keep the stacktrace of the last command and there is no good place for this global state.
+
+Similar to many popular CLI frameworks/tools, Spring Shell 4 introduce a [debug mode](https://docs.spring.io/spring-shell/reference/execution.html#debug-mode), which when enabled, prints the stack trace of the last command right away instead of the user asking for it right after. The idea is that you configure the shell in debug mode once (like for example running Maven with -X flag) and have the stack trace of every error, instead of you having to type `stacktrace` every time an error occurs.
+
+### Removal of the completion command
+
+The `completion` command was removed and the configuration of the completions is left to the users based on their preferred shell (`bash`, `zsh`, etc).
+
 ## API changes
 
 - Deprecated APIs and annotations in v3 (namely legacy annotations `ShellComponent`, `ShellMethod`, etc) were removed
