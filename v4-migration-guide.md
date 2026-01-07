@@ -143,6 +143,10 @@ public void downloadCommand() {
 
 The same applies to other customizations such as exception mapping to exit codes, command completion, etc.
 
+#### Command options
+
+In Spring Shell 4, command options can have only a single value of short/long options names. Please refer to https://github.com/spring-projects/spring-shell/issues/1220 for more details about this change and reason behind it.
+
 #### Command completion
 
 In Spring Shell 3, the fact that option completion was separate for each option had (apart from having to define several completer beans for a single command) a big limitation as it was impossible to provide cross-options completion.
