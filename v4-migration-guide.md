@@ -147,6 +147,8 @@ The same applies to other customizations such as exception mapping to exit codes
 
 In Spring Shell 4, command options can have only a single value of short/long options names. Please refer to https://github.com/spring-projects/spring-shell/issues/1220 for more details about this change and reason behind it.
 
+Moreover, option labels were removed as they are not used to order/filter/group options and only used for the help string. In Spring Shell 4, options can only have a single short/long name.
+
 #### Command completion
 
 In Spring Shell 3, the fact that option completion was separate for each option had (apart from having to define several completer beans for a single command) a big limitation as it was impossible to provide cross-options completion.
