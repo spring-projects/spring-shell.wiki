@@ -11,6 +11,7 @@ Spring Shell 4 is based on Spring Framework 7. Spring Boot support in Spring She
 ## Module changes
 
 - The `spring-shell-core` module does NOT depend on Spring Boot anymore. If you are using Spring Shell in a Spring Boot application, please add an explicit dependency to `spring-shell-core-autoconfigure` or one of the [Spring Shell starters](https://github.com/spring-projects/spring-shell/tree/main/spring-shell-starters).
+- All [Spring Shell starters](https://github.com/spring-projects/spring-shell/tree/main/spring-shell-starters) now import `spring-boot-starter`, so there is no need to import `spring-boot-starter` anymore when using a Spring Shell starter.
 - The `spring-shell-core` module does NOT depend on JLine anymore. By default, the core module uses the system's `java.io.Console` defined in the JDK. If you want to use the JLine console, please add an explicit dependency to `spring-shell-jline`.
 - The modules `spring-shell-standard` and `spring-shell-standard-commands` have been merged in the `spring-shell-core` module. You do not need to add any explicit dependency to these modules anymore.
 - The module `spring-shell-table` has been merged in `spring-shell-jline`. You do not need to add any explicit dependency to this module anymore if you are using JLine.
