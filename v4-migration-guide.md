@@ -291,6 +291,10 @@ Similar to many popular CLI frameworks/tools, Spring Shell 4 introduce a [debug 
 
 The `completion` command was removed and the configuration of the completions is left to the users based on their preferred shell (`bash`, `zsh`, etc).
 
+## Native support limitation
+
+As of v4.0.0, the declarative annotation-based commands registration is not supported for native compilation with GraalVM, only the programmatic approach of defining commands is supported at this time. Please follow https://github.com/spring-projects/spring-shell/issues/1229 for any updates on this.
+
 ## API changes
 
 - Deprecated APIs and annotations in v3 (namely legacy annotations `ShellComponent`, `ShellMethod`, etc) were removed
