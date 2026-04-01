@@ -41,7 +41,7 @@ class Example {
 Moreover, the attribute `command` of the `@Command` annotation has been renamed to `name` for better clarity.
 However, annotated methods should still be defined in a Spring-managed bean (e.g., `@Component`, `@Service`, etc.).
 
-In Spring Shell v4, it is recommended to define (related) commands in dedicated classes. For example:
+Typically, related commands are defined and grouped in a dedicated class. For example:
 
 ```java
 @Component
