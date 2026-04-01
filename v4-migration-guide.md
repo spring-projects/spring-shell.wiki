@@ -46,12 +46,16 @@ In Spring Shell v4, it is recommended to define (related) commands in dedicated 
 ```java
 @Component
 public class GitHubCommands {
+
+   private boolean loggedIn = false;
     
    @Command(name = { "github", "auth", "login" }, description = "Login to GitHub", group = "github")
    public void githubLogin(CommandContext commandContext) {
       PrintWriter writer = commandContext.outputWriter();
       writer.println("Logging in to GitHub...");
       writer.flush();
+      // Simulate login process
+      this.loggedIn = true;
    }
 
 
@@ -60,10 +64,14 @@ public class GitHubCommands {
       PrintWriter writer = commandContext.outputWriter();
       writer.println("Logging out from GitHub...");
       writer.flush();
+      // Simulate logout process
+      this.loggedIn = false;
    }
    
 }
 ```
+
+This is useful to share state between commands.
 
 #### Command Registration
 
