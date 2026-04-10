@@ -1,14 +1,9 @@
-For both maintenance branches and `main` which might be on milestones:
+❗ All workflows should be executed from the branch to release (4.0.x or 3.4.x) ❗ 
 
-* Check that GH milestone for release don't have open issues
-* Check if automation issues for GH Release is done
-* Pick `Release GA` workflow, choose correct branch and execute it manually
-* It's automated but stops for manual verification before promoting from staging to release and before pushing to central
-* You can manually verify central landing area https://s01.oss.sonatype.org/content/repositories/releases/org/springframework/shell/
-* Pump version by running Next Dev Version workflow
-* Run `Deploy Docs` workflow against `docs-build` branch without `refname` option
-* Create new GH Milestone
-* Publish GH Release
-* Change versions in spring.io
-* Blog
-* Possibly update https://github.com/spring-io/start.spring.io
+* [Stage the release](https://github.com/spring-projects/spring-shell/actions/workflows/stage-release.yml) by specifying the version to release
+* Check the release build `spring-shell-x.x.x` on [Artifactory](https://repo.spring.io/ui/builds/) and verify that artefacts are not corrupted or empty
+* [Promote the release to Maven Central](https://github.com/spring-projects/spring-shell/actions/workflows/release-ga.yml) by specifying the build name and number (from previous step)
+* [Tag the release](https://github.com/spring-projects/spring-shell/actions/workflows/tag-release-next-dev-version.yml)
+* Generate a release on GitHub 
+* Update the [website](https://github.com/spring-io/spring-website-content) content
+* Announce the release on `spring-release` gchat channel
