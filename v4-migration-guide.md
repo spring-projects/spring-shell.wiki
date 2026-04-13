@@ -293,7 +293,7 @@ In Spring Shell 3, the way to handle command exceptions was fragmented between d
 
 - the `Command` interface is an empty marker interface (no obvious way on how exceptions are handled at this level)
 - the `CommandExitCode` is (unnecessarily) an interface and does not define a way to get an exit code
-- the `CommandHandlingResult` is where the exit code is defined, and this API can be used only through an additional interface `CommandExceptionResolver` (which has no relation with `CommandExitCode`)
+- the `CommandHandlingResult` is where the exit code is defined, and this API can be used only through an additional interface `CommandExceptionResolver` which has no relation with `CommandExitCode` and which is poorly named (what is that mean to "resolve" an exception?)
 
 The contract of these APIs and the relation between them was unclear and confusing.
 
