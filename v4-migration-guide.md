@@ -344,6 +344,22 @@ public class MyExitStatusExceptionMapper implements ExitStatusExceptionMapper {
 
 You can find more details about exception handling in v4 here: [Exception Handling](https://docs.spring.io/spring-shell/reference/commands/exception-handling.html).
 
+## Command option arity changes
+
+Spring Shell 3 provided the ability to handle multi-valued input only through options arity, but not for arguments. This is due to the lack of a way to specify multi-valued arguments. Typically, multi-valued input is designed with arguments, not options. For example, the `rm` command takes a list of files to remove as arguments (`rm file1 file2 file3`), not options(`rm --files file1 file2 file3`).
+
+With the introduction of `@Argument` and `@Arguments` annotation in v4, it is now possible to specify multi-valued input with arguments arity. Here is an example:
+
+```java
+@Command(name = "real-part", description = "Calculate the real part of the product of two complex numbers",
+		group = "math",
+		help = "Calculate the real part of the product of two complex numbers. Example usage: real-part 1 2 3 4")
+public double realPartOfComplexProduct(@Arguments(arity = 2) double[] realParts,
+		@Arguments(arity = 2) double[] imaginaryParts) {
+	return realParts[0] * realParts[1] - imaginaryParts[0] * imaginaryParts[1];
+}
+```
+
 ## Built-in commands changes
 
 ### Removal of the stacktrace command
