@@ -287,6 +287,63 @@ Related to the previous point, commands can no longer be marked as interactive o
 
 The `InteractionMode` enumeration is not used anymore and therefore has been removed.
 
+## Command exception handling changes
+
+In Spring Shell 3, the way to handle command exceptions was fragmented between different APIs:
+
+- the `Command` interface is an empty marker interface (no obvious way on how exceptions are handled at this level)
+- the `CommandExitCode` is (unnecessarily) an interface and does not define a way to get an exit code
+- the `CommandHandlingResult` is where the exit code is defined, and this API can be used only through an additional interface `CommandExceptionResolver` (which has no relation with `CommandExitCode`)
+
+The contract of these APIs and the relation between them was unclear and confusing.
+
+Spring Shell 4 simplifies this part of the framework by introducing the `ExitStatus` API and changing the `Command` contract with a clearly defined `execute` method:
+
+```java
+@FunctionalInterface
+public interface Command {
+
+   /**
+    * Execute the command within the given context.
+    * @param commandContext the context of the command
+    * @return the exit status of the command
+    * @throws Exception if an error occurs during command execution
+    */
+   ExitStatus execute(CommandContext commandContext) throws Exception;
+
+}
+```
+
+`ExitStatus` is a record that defines the exit code of a command as well as a description. By default, when a command throws an exception, that exception will be propagated up to the shell. This behaviour can be customized by providing an `ExitStatusExceptionMapper` that allows you to handle exceptions and map them to exit codes. Exception mappers can be specified programmatically through `Command.Builder#exitStatusExceptionMapper` or declaratively through `@Command(exitStatusExceptionMapper = "myExitStatusExceptionMapper")`.
+
+`ExitStatusExceptionMapper` in v4 is the replacement of `CommandExceptionResolver` of v3:
+
+```java
+// v3
+class CustomExceptionResolver implements CommandExceptionResolver {
+
+	@Override
+	public CommandHandlingResult resolve(Exception e) {
+		// do something with the exception
+		return CommandHandlingResult.of("EXECUTION_ERROR", -1);;
+	}
+}
+```
+
+
+```java
+// v4
+public class MyExitStatusExceptionMapper implements ExitStatusExceptionMapper {
+	@Override
+	public ExitStatus apply(Exception e) {
+		// do something with the exception
+		return ExitStatus.EXECUTION_ERROR;
+	}
+}
+```
+
+You can find more details about exception handling in v4 here: [Exception Handling](https://docs.spring.io/spring-shell/reference/commands/exception-handling.html).
+
 ## Built-in commands changes
 
 ### Removal of the stacktrace command
