@@ -49,7 +49,7 @@ public class GitHubCommands {
 
    private boolean loggedIn = false;
     
-   @Command(name = { "github", "auth", "login" }, description = "Login to GitHub", group = "github")
+   @Command(name = { "github", "auth", "login" }, description = "Login to GitHub", group = "GitHub Authentication Commands")
    public void githubLogin(CommandContext commandContext) {
       PrintWriter writer = commandContext.outputWriter();
       writer.println("Logging in to GitHub...");
@@ -59,7 +59,7 @@ public class GitHubCommands {
    }
 
 
-   @Command(name = { "github", "auth", "logout" }, description = "Logout from GitHub", group = "github")
+   @Command(name = { "github", "auth", "logout" }, description = "Logout from GitHub", group = "GitHub Authentication Commands")
    public void githubLogout(CommandContext commandContext) {
       PrintWriter writer = commandContext.outputWriter();
       writer.println("Logging out from GitHub...");
@@ -72,6 +72,48 @@ public class GitHubCommands {
 ```
 
 This is useful to share state between commands.
+
+### Command grouping
+
+In v3, it was possible the use the `@Command` annotation on a class to group commands together.
+
+This is not possible anymore in v4 (the `@Command` annotation can only be used on methods), and a new annotation named `@CommandGroup` has been introduced to group commands in the same class. Here is an example:
+
+```java
+//v3
+@Command(command = "github auth", group = "Github Authentication Commands")
+public class GitHubCommands {
+
+    @Command(command = "login", description = "Login to GitHub.")
+    public void login() {
+        // ...
+    }
+
+    @Command(command = "logout", description = "Logout from GitHub.")
+    public void logout() {
+        // ...
+    }
+    
+}
+```
+
+```java
+//v4
+@CommandGroup(prefix = "github auth", name = "Github Authentication Commands")
+public class GitHubCommands {
+
+    @Command(name = "login", description = "Login to GitHub.")
+    public void login() {
+        // ...
+    }
+
+    @Command(name = "logout", description = "Logout from GitHub.")
+    public void logout() {
+        // ...
+    }
+    
+}
+```
 
 #### Command Registration
 
