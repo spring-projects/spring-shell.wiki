@@ -1,10 +1,10 @@
-❗ All workflows should be executed from the branch to release (4.0.x or 3.4.x) ❗ 
+❗ All workflows should be executed from the branch to release (`main` for 4.0.x or 3.4.x) ❗ 
 
-* Update dependencies to the latest versions: `./mvnw versions:update-properties`
+* Update Spring Boot dependency to the latest version in the main `pom.xml` file
 * [Stage the release](https://github.com/spring-projects/spring-shell/actions/workflows/stage-release.yml) by specifying the version to release
 * Check the release build `spring-shell-x.x.x` on [Artifactory](https://repo.spring.io/ui/builds/) and verify that artefacts are not corrupted or empty
 * [Promote the release to Maven Central](https://github.com/spring-projects/spring-shell/actions/workflows/release-ga.yml) by specifying the build name and number (from previous step)
 * [Tag the release](https://github.com/spring-projects/spring-shell/actions/workflows/tag-release-next-dev-version.yml)
-* Generate a release on GitHub 
+* Publish the release on GitHub and close the corresponding milestone
 * Update the [website](https://github.com/spring-io/spring-website-content) content
 * Announce the release on `spring-release` gchat channel
