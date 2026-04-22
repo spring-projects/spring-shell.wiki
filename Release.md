@@ -5,7 +5,8 @@
 * Check the release build `spring-shell-x.x.x` on [Artifactory](https://repo.spring.io/ui/builds/) and verify that artefacts are not corrupted or empty
 * [Promote the release to Maven Central](https://github.com/spring-projects/spring-shell/actions/workflows/release-ga.yml) by specifying the build name and number (from previous step)
 * [Tag the release](https://github.com/spring-projects/spring-shell/actions/workflows/tag-release-next-dev-version.yml) by providing the release version and the next snapshot version
-* Publish the release on GitHub (with `Set as the latest release` flag enabled) and close the corresponding milestone
+* Publish the release on GitHub (select the tag from previous step and enable the `Set as the latest release` flag)
+* Close the milestone on Github
 * Update the [website](https://github.com/spring-io/spring-website-content) content
 * Once the blog post is online, update the [Latest News](https://github.com/spring-projects/spring-shell#latest-news) in the readme with a link to it
 * Announce the release on `spring-release` gchat channel
