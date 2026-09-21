@@ -8,7 +8,6 @@ Spring Shell is a Spring project that helps you build production-grade CLI (comm
 
 - Purpose: Lets you create interactive shell applications using Spring and Java. You annotate methods with `@Command` and they become shell commands.
 - Run modes: Apps can run as interactive shells (a REPL-style prompt) or as non-interactive CLI tools, and can be packaged as standard JARs or GraalVM native executables.
-- Current version: 4.0.1 (released January 2026), built on Spring Boot 4.x.
 
 The [main code repository](https://github.com/spring-projects/spring-shell) is a multi-module Maven project containing:
 
