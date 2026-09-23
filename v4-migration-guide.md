@@ -386,6 +386,9 @@ public class MyExitStatusExceptionMapper implements ExitStatusExceptionMapper {
 
 You can find more details about exception handling in v4 here: [Exception Handling](https://docs.spring.io/spring-shell/reference/commands/exception-handling.html).
 
+> [!NOTE]
+> In 3.x, a "command not found" message could be customized via a `CommandNotFoundMessageProvider` bean. This hook, as well as the `CommandNotFoundResultHandler` API, were intentionally removed as part of the 4.0 command programming model redesign.
+
 ## Command option arity changes
 
 Spring Shell 3 provided the ability to handle multi-valued input only through options arity, but not for arguments. This is due to the lack of a way to specify multi-valued arguments. Typically, multi-valued input is designed with arguments, not options. For example, the `rm` command takes a list of files to remove as arguments (`rm file1 file2 file3`), not options(`rm --files file1 file2 file3`).
